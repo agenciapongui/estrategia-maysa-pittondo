@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estratégia de tráfego pago · Maysa Pittondo · Pongui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0908;
+  --bg-2: #13110f;
+  --bg-card: #1a1714;
+  --bg-elevate: #211d18;
+  --ink: #f5f1ea;
+  --ink-soft: #a8a096;
+  --ink-dim: #6b6459;
+  --orange: #ff8a3d;
+  --orange-deep: #e56a1f;
+  --orange-soft: rgba(255,138,61,0.12);
+  --orange-glow: rgba(255,138,61,0.25);
+  --green: #86c94a;
+  --green-deep: #5ea82a;
+  --green-soft: rgba(134,201,74,0.12);
+  --blue: #5ec1d4;
+  --red-warn: #d94f3f;
+  --red-soft: rgba(217,79,63,0.1);
+  --rule: rgba(245,241,234,0.08);
+  --rule-strong: rgba(245,241,234,0.16);
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Outfit', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--orange); color: var(--bg); }
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 2; }
+@media (max-width: 768px) { .container { padding: 0 24px; } }
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 92vh;
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--orange-glow) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px; height: 1px;
+  background: var(--orange);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(44px, 7vw, 86px);
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  margin-bottom: 32px;
+  max-width: 1100px;
+}
+.hero h1 em {
+  color: var(--orange);
+  font-style: italic;
+  font-weight: 400;
+}
+.hero-lead {
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 800px;
+  margin-bottom: 56px;
+  font-weight: 300;
+}
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 32px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+.meta-item-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 8px;
+}
+.meta-item-value {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* ========== SECTIONS ========== */
+section { padding: 100px 0; position: relative; }
+section.alt { background: var(--bg-2); }
+
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-num::before { content: '—'; color: var(--orange); }
+
+.section-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(34px, 4.8vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  margin-bottom: 24px;
+  max-width: 1000px;
+}
+.section-title em { color: var(--orange); font-style: italic; font-weight: 400; }
+
+.section-lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 820px;
+  margin-bottom: 56px;
+}
+
+/* ========== METODO ========== */
+.metodo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+.metodo-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 32px 28px;
+  position: relative;
+}
+.metodo-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+.metodo-card h4 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.metodo-card p { font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+
+/* ========== PRINCIPIOS ========== */
+.principios { margin-top: 40px; display: grid; gap: 16px; }
+.principio-row {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 24px;
+  padding: 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.principio-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--orange);
+  line-height: 1;
+}
+.principio-content h4 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+.principio-content p { font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+
+/* ========== AUTORIDADE (destaque ex-CARF) ========== */
+.cred-box {
+  margin-top: 48px;
+  padding: 44px 40px;
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elevate) 100%);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+.cred-box::after {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, var(--orange-glow) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+.cred-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 18px;
+}
+.cred-box h4 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  margin-bottom: 20px;
+  max-width: 820px;
+}
+.cred-box h4 em { color: var(--orange); font-style: italic; }
+.cred-box p { font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); max-width: 800px; margin-bottom: 14px; }
+.cred-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.cred-chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: rgba(255,138,61,0.08);
+  border: 1px solid rgba(255,138,61,0.25);
+  border-radius: 100px;
+  padding: 8px 16px;
+}
+
+/* ========== FILTROS / TRIAGEM ========== */
+.filtros { margin-top: 40px; display: grid; gap: 14px; }
+.filtro-row {
+  display: grid;
+  grid-template-columns: 1.1fr 2.2fr 0.7fr;
+  gap: 24px;
+  align-items: center;
+  padding: 26px 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+@media (max-width: 820px) { .filtro-row { grid-template-columns: 1fr; gap: 14px; } }
+.filtro-nicho-name { font-family: var(--serif); font-size: 19px; font-weight: 400; margin-bottom: 4px; }
+.filtro-nicho-sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; color: var(--ink-dim); }
+.filtro-reason { font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.filtro-verdict {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  background: rgba(245,241,234,0.04);
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  padding: 8px 14px;
+  text-align: center;
+  justify-self: start;
+}
+
+/* ========== ALERT BOX ========== */
+.alert-box {
+  margin-top: 36px;
+  padding: 32px 34px;
+  background: var(--red-soft);
+  border: 1px solid rgba(217,79,63,0.3);
+  border-left: 3px solid var(--red-warn);
+  border-radius: 4px;
+}
+.alert-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red-warn);
+  margin-bottom: 14px;
+}
+.alert-box h4 { font-family: var(--serif); font-size: 22px; font-weight: 400; line-height: 1.25; margin-bottom: 14px; }
+.alert-box p { font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); margin-bottom: 12px; }
+.alert-box p:last-child { margin-bottom: 0; }
+
+/* ========== OPÇÕES DETALHE ========== */
+.opcao-detalhe {
+  margin-top: 32px;
+  padding: 48px 44px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+.opcao-detalhe.principal { border-color: rgba(255,138,61,0.35); }
+.opcao-detalhe.principal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--orange) 0%, transparent 80%);
+}
+@media (max-width: 768px) { .opcao-detalhe { padding: 36px 26px; } }
+
+.opcao-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
+.opcao-letra-wrap { display: flex; gap: 24px; align-items: flex-start; }
+.opcao-letra {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 56px;
+  font-weight: 300;
+  color: var(--orange);
+  line-height: 0.9;
+}
+.opcao-title h3 { font-family: var(--serif); font-size: clamp(24px, 3vw, 32px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 12px; max-width: 600px; }
+.opcao-title p { font-size: 15px; line-height: 1.6; color: var(--ink-soft); max-width: 620px; }
+.opcao-badges { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.opcao-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.opcao-badge.principal { background: var(--orange-soft); color: var(--orange); border: 1px solid rgba(255,138,61,0.3); }
+.opcao-badge.platform { background: rgba(245,241,234,0.04); color: var(--ink-soft); border: 1px solid var(--rule); }
+
+.opcao-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 36px;
+}
+.opcao-stat { background: var(--bg); padding: 22px 20px; }
+.opcao-stat-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px; }
+.opcao-stat-value { font-family: var(--serif); font-size: 19px; font-weight: 400; color: var(--ink); }
+.opcao-stat-value.orange { color: var(--orange); }
+.opcao-stat-value.green { color: var(--green); }
+
+.opcao-body h4 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 28px 0 12px;
+  letter-spacing: -0.01em;
+}
+.opcao-body h4:first-child { margin-top: 0; }
+.opcao-body p { font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 12px; }
+.opcao-body ul { list-style: none; margin: 8px 0 16px; }
+.opcao-body ul li { font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); padding-left: 22px; position: relative; margin-bottom: 8px; }
+.opcao-body ul li::before { content: '—'; position: absolute; left: 0; color: var(--orange); }
+.opcao-body strong { color: var(--ink); font-weight: 500; }
+
+.destaque-vantagens { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 24px 0; }
+.vantagem-card { background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 18px 18px; }
+.vantagem-card-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+.vantagem-card p { font-size: 13px; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+
+/* contras */
+.contras-list { background: var(--red-soft); border: 1px solid rgba(217,79,63,0.22); border-radius: 4px; padding: 24px 26px; margin: 24px 0 8px; }
+.contras-list .contras-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red-warn); margin-bottom: 14px; }
+.contras-list ul { list-style: none; margin: 0; }
+.contras-list ul li { font-size: 14px; line-height: 1.6; color: var(--ink-soft); padding-left: 22px; position: relative; margin-bottom: 8px; }
+.contras-list ul li::before { content: '×'; position: absolute; left: 0; color: var(--red-warn); font-weight: 500; }
+.contras-list ul li:last-child { margin-bottom: 0; }
+
+/* colab box */
+.colab-box { margin: 28px 0 8px; padding: 28px 30px; background: var(--green-soft); border: 1px solid rgba(134,201,74,0.25); border-left: 3px solid var(--green); border-radius: 4px; }
+.colab-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+.colab-box h5 { font-family: var(--serif); font-size: 20px; font-weight: 400; line-height: 1.25; margin-bottom: 12px; }
+.colab-box p { font-size: 14px; line-height: 1.65; color: var(--ink-soft); margin-bottom: 10px; }
+.colab-box p:last-child { margin-bottom: 0; }
+.colab-box strong { color: var(--ink); font-weight: 500; }
+
+/* projecao */
+.projecao { margin-top: 36px; background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 32px 30px; }
+.projecao-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 24px; }
+.projecao-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+@media (max-width: 640px) { .projecao-grid { grid-template-columns: 1fr; } }
+.projecao-col { background: var(--bg-card); padding: 24px 22px; }
+.projecao-col h6 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.projecao-row { display: flex; justify-content: space-between; font-size: 13.5px; padding: 7px 0; color: var(--ink-soft); }
+.projecao-row span:last-child { color: var(--ink); font-family: var(--mono); font-size: 12.5px; }
+.projecao-row.final { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; }
+.projecao-row.final span:last-child { color: var(--green); font-weight: 500; font-family: var(--sans); font-size: 14px; }
+.projecao-row.final.calibragem span:last-child { color: var(--ink-dim); font-style: italic; }
+.projecao-disclaimer { font-size: 13px; line-height: 1.6; color: var(--ink-dim); margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--rule); }
+
+/* ========== TABELA COMPARATIVA ========== */
+.tabela-wrap { margin-top: 40px; overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; }
+.tabela-comparativa { width: 100%; border-collapse: collapse; min-width: 720px; }
+.tabela-comparativa th, .tabela-comparativa td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--rule); font-size: 14px; vertical-align: top; }
+.tabela-comparativa th { background: var(--bg); font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-dim); font-weight: 400; }
+.tabela-comparativa th.col-A { color: var(--orange); }
+.tabela-comparativa th.col-B { color: var(--green); }
+.tabela-comparativa th.col-C { color: var(--blue); }
+.tabela-comparativa tr:last-child td { border-bottom: none; }
+.tabela-comparativa td.dim { color: var(--ink-dim); font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ========== CRIATIVOS ========== */
+.criativos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 40px; }
+.criativo-card { background: var(--bg-card); border: 1px solid var(--rule); border-radius: 4px; padding: 28px 26px; }
+.criativo-card .ct-num { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; color: var(--orange); margin-bottom: 14px; }
+.criativo-card h4 { font-family: var(--serif); font-size: 20px; font-weight: 400; margin-bottom: 10px; line-height: 1.2; }
+.criativo-card p { font-size: 13.5px; line-height: 1.6; color: var(--ink-soft); }
+.criativo-card .ct-qty { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; color: var(--green); letter-spacing: 0.05em; }
+
+.cadencia-box { margin-top: 28px; padding: 30px 32px; background: var(--bg-card); border: 1px solid var(--rule); border-radius: 4px; }
+.cadencia-box h4 { font-family: var(--serif); font-size: 22px; font-weight: 400; margin-bottom: 18px; }
+.cadencia-box p { font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); margin-bottom: 12px; }
+.cadencia-box strong { color: var(--ink); font-weight: 500; }
+
+/* ========== JORNADA ========== */
+.jornada-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+@media (max-width: 768px) { .jornada-grid { grid-template-columns: 1fr; } }
+.jornada-step { background: var(--bg-card); border: 1px solid var(--rule); border-radius: 4px; padding: 32px 28px; position: relative; }
+.jornada-step-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; }
+.jornada-step h4 { font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -0.015em; margin-bottom: 14px; line-height: 1.15; }
+.jornada-step p { font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+
+/* ========== CTA FINAL ========== */
+.cta-final { padding: 120px 0; position: relative; overflow: hidden; }
+.cta-final::before {
+  content: '';
+  position: absolute;
+  bottom: -200px; left: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--orange-glow) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+.cta-final h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 32px; max-width: 1000px; }
+.cta-final h2 em { color: var(--orange); font-style: italic; }
+.cta-final-lead { font-size: 17px; color: var(--ink-soft); max-width: 800px; margin-bottom: 32px; line-height: 1.6; }
+.cta-final-lead.last { margin-bottom: 48px; }
+.signature { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-dim); padding-top: 40px; border-top: 1px solid var(--rule); margin-top: 60px; }
+.signature span { color: var(--orange); }
+
+.fade-in { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Mobile + acessibilidade: skip da animação — conteúdo sempre visível.
+   Evita que falhas do IntersectionObserver deixem a página em branco no celular. */
+@media (max-width: 768px) {
+  .fade-in { opacity: 1 !important; transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Plano estratégico · Tráfego pago</div>
+    <h1>Transformando a autoridade da <em>Maysa Pittondo</em> em captação previsível.</h1>
+    <p class="hero-lead">Você tem um ativo que pouquíssimos advogados tributaristas do Brasil têm: a cadeira que você ocupou no CARF. Este documento mostra como transformar essa credencial em contratos — com três rotas de produto desenhadas para o seu perfil, projeção honesta e uma proposta de como descobrir, no próprio mercado, qual produto puxa primeiro.</p>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="meta-item-label">Cliente</div>
+        <div class="meta-item-value">Maysa Pittondo</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-item-label">Modalidade</div>
+        <div class="meta-item-value">Marca pessoal</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-item-label">Plataforma</div>
+        <div class="meta-item-value">Meta Ads</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-item-label">Verba inicial</div>
+        <div class="meta-item-value">R$ 2.000</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-item-label">Etapa</div>
+        <div class="meta-item-value">Definição de rota</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 01 · COMO PENSAMOS A ESTRATÉGIA ========== -->
+<section class="alt">
+  <div class="container">
+    <div class="section-num fade-in">01 · Como pensamos a estratégia</div>
+    <h2 class="section-title fade-in">Antes do <em>caminho</em>, os critérios.</h2>
+    <p class="section-lead fade-in">Tudo o que você vai ver a seguir foi filtrado por quatro perguntas. Apresentamos os critérios primeiro para que cada recomendação faça sentido a partir do raciocínio — e não como uma carta tirada da manga. Você já passou por uma experiência de marketing que não entregou; aqui, cada escolha vem com o porquê na frente.</p>
+
+    <div class="metodo-grid">
+      <div class="metodo-card fade-in">
+        <div class="metodo-num">01</div>
+        <h4>Onde sua autoridade é arma</h4>
+        <p>A rota tem que ser uma área onde a sua credencial — ex-CARF, doutora USP — vire vantagem direta na conversão. Lead de tráfego confia em quem tem prova. Sua prova é rara.</p>
+      </div>
+      <div class="metodo-card fade-in">
+        <div class="metodo-num">02</div>
+        <h4>Ticket que paga o canal</h4>
+        <p>Lead de tráfego pago precisa de um honorário que cubra o custo de aquisição e ainda deixe margem. A régua não é o cliente que te indicaram — é o empresário que viu seu anúncio e topou conversar pela primeira vez.</p>
+      </div>
+      <div class="metodo-card fade-in">
+        <div class="metodo-num">03</div>
+        <h4>Caixa na entrada, não só no êxito</h4>
+        <p>Para o tráfego se sustentar mês a mês, a rota precisa gerar receita na assinatura do contrato. Teses que só pagam no êxito (anos depois) ficam para uma segunda fase, quando houver caixa para esperar.</p>
+      </div>
+      <div class="metodo-card fade-in">
+        <div class="metodo-num">04</div>
+        <h4>Dor que o empresário sente agora</h4>
+        <p>Tráfego converte melhor quando existe uma dor datada e concreta. A Reforma Tributária criou exatamente isso em 2026 — uma janela de urgência que não existia há um ano.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 02 · O SEU ATIVO ========== -->
+<section>
+  <div class="container">
+    <div class="section-num fade-in">02 · O seu maior ativo</div>
+    <h2 class="section-title fade-in">A objeção que você levantou <em>já está resolvida</em>.</h2>
+    <p class="section-lead fade-in">No formulário, você escreveu uma frase que ficou marcada para nós: que às vezes a pessoa te acha "com cara de novinha" e não cria ligação. Essa é a objeção que toda a comunicação vai atacar de frente — e você tem o antídoto mais forte que um tributarista pode ter.</p>
+
+    <div class="cred-box fade-in">
+      <div class="cred-label">A base de toda a comunicação</div>
+      <h4>Você não vai disputar atenção como "mais uma advogada". Você entra como <em>quem julgou do outro lado da mesa</em>.</h4>
+      <p>Entre 2016 e 2022 você foi Conselheira Titular do CARF — o tribunal administrativo que decide os processos tributários federais. Isso significa que, quando uma empresa é autuada pela Receita, você passou anos sendo exatamente a pessoa que analisava e julgava aquele tipo de caso. Nenhum criativo, nenhum copywriter precisa inventar autoridade aqui: ela é documentada, verificável e rara.</p>
+      <p>Somado a isso: doutora e mestre em Direito Tributário pela USP, professora do mestrado profissional do IDP, diretora na ABRADT e autora de livros técnicos sobre contribuições e processo administrativo. Em um feed cheio de advogado genérico, esse conjunto de credenciais é o que para o dedo de quem rola a tela — e o que faz o empresário sentir que está falando com gente grande.</p>
+      <div class="cred-chips">
+        <span class="cred-chip">Ex-Conselheira do CARF · 2016–2022</span>
+        <span class="cred-chip">Doutora em Direito Tributário · USP</span>
+        <span class="cred-chip">Professora · IDP</span>
+        <span class="cred-chip">Diretora · ABRADT</span>
+        <span class="cred-chip">Autora · Fórum / D'Plácido</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 03 · OS PRINCÍPIOS DA OPERAÇÃO ========== -->
+<section class="alt">
+  <div class="container">
+    <div class="section-num fade-in">03 · Os princípios da operação</div>
+    <h2 class="section-title fade-in">Três acordos que valem para <em>qualquer rota</em> que escolhermos.</h2>
+    <p class="section-lead fade-in">Independente de qual produto entrarmos primeiro, esses três pontos ditam o ritmo da parceria. Eles existem para que você saiba exatamente o que esperar mês a mês — e para que ninguém caminhe no escuro, como aconteceu na sua experiência anterior.</p>
+
+    <div class="principios">
+      <div class="principio-row fade-in">
+        <div class="principio-num">01</div>
+        <div class="principio-content">
+          <h4>O Mês 1 é calibragem, não fechamento.</h4>
+          <p>No primeiro mês configuramos pixel, calibramos público, testamos criativos e copy, e mapeamos as primeiras objeções que chegam pelo WhatsApp. É a fundação. Os primeiros contratos chegam a partir do Mês 2, quando a campanha já entrega leads filtrados pelo aprendizado. Quem promete fechamento no Mês 1 está vendendo o que não controla.</p>
+        </div>
+      </div>
+      <div class="principio-row fade-in">
+        <div class="principio-num">02</div>
+        <div class="principio-content">
+          <h4>O lead de tráfego não chega te conhecendo.</h4>
+          <p>Cliente indicado já chega confiando. Cliente de tráfego está te descobrindo agora — vai pesquisar, comparar e negociar. Por isso a autoridade entra primeiro (ele precisa entender quem você é antes de pedir orçamento), e por isso a consultoria comercial caminha junto: como você responde, qualifica e conduz a conversa decide metade do resultado.</p>
+        </div>
+      </div>
+      <div class="principio-row fade-in">
+        <div class="principio-num">03</div>
+        <div class="principio-content">
+          <h4>Verba enxuta significa leads caros e poucos no começo.</h4>
+          <p>Com R$ 2.000 de verba — e descontando o novo imposto de ~12% que a Meta passou a cobrar dos anunciantes em 2026 — sobram cerca de R$ 1.760 efetivos de mídia. Em nicho B2B tributário, isso compra poucos leads, e caros. Preferimos te dizer isso agora do que prometer volume que não vamos entregar. O volume cresce quando a verba cresce e o algoritmo aprende — não por mágica no primeiro mês.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 04 · A QUESTÃO DA PLATAFORMA ========== -->
+<section>
+  <div class="container">
+    <div class="section-num fade-in">04 · A questão da plataforma</div>
+    <h2 class="section-title fade-in">Por que <em>Meta agora</em> e Google depois.</h2>
+    <p class="section-lead fade-in">Você me perguntou qual plataforma seguir. A resposta honesta tem duas partes — porque as duas plataformas servem a momentos diferentes da sua operação, e começar pela ordem certa economiza dinheiro.</p>
+
+    <div class="metodo-grid">
+      <div class="metodo-card fade-in">
+        <div class="metodo-num">META · AGORA</div>
+        <h4>Constrói demanda e autoridade</h4>
+        <p>O Meta alcança o empresário que <strong style="color:var(--ink);font-weight:500">tem o problema mas ainda não foi pesquisar</strong> — e te apresenta a ele com a sua cara e a sua credencial. É onde a marca pessoal se constrói, onde o conteúdo (podcast, reels) vira ativo, e onde o CPL é mais barato para criar reconhecimento. É a base que você assinou no Plano Start, e é a escolha certa para o seu momento.</p>
+      </div>
+      <div class="metodo-card fade-in">
+        <div class="metodo-num">GOOGLE · FASE 2</div>
+        <h4>Captura quem já está procurando</h4>
+        <p>O Google pega o empresário que digita "advogado tributarista reforma" ou "defesa auto de infração CARF" — intenção altíssima, lead mais quente. Para o tributário, é uma plataforma poderosa. Mas o CPL é mais alto, exige verba maior e uma landing page madura. Entra como segunda frente a partir do Mês 4–6, quando o Meta já estiver gerando caixa para bancá-la sem sufocar a operação.</p>
+      </div>
+    </div>
+    <p class="section-lead fade-in" style="margin-top:40px;margin-bottom:0;">Resumo: <strong style="color:var(--orange);font-weight:500">Meta é a fundação, Google é a escala.</strong> Tentar abrir os dois ao mesmo tempo com R$ 2.000 dividiria a verba pela metade em cada um e nenhum dos dois aprenderia direito. Um motor de cada vez.</p>
+  </div>
+</section>
+
+<!-- ========== 05 · AS TRÊS ROTAS ========== -->
+<section class="alt">
+  <div class="container">
+    <div class="section-num fade-in">05 · As três rotas de produto</div>
+    <h2 class="section-title fade-in">Mesma plataforma, mesma autoridade — <em>três produtos diferentes</em> para captar.</h2>
+    <p class="section-lead fade-in">"Tributário" não é um produto só. Dentro dele há rotas que se comportam de formas completamente diferentes no tráfego pago: uma converte rápido com caixa na entrada, outra tem ticket altíssimo mas ciclo longo, outra tem volume mas problema de fluxo de caixa. Abaixo, as três lado a lado, com prós e contras honestos. A decisão final é sua — e tomamos juntos na call.</p>
+
+    <!-- ROTA A -->
+    <div class="opcao-detalhe fade-in">
+      <div class="opcao-header">
+        <div class="opcao-letra-wrap">
+          <div class="opcao-letra">A</div>
+          <div class="opcao-title">
+            <h3>Adequação à Reforma Tributária para prestadores de serviço</h3>
+            <p>Dor datada (a transição da reforma está rodando agora), público mirável no Meta e honorário fixo na entrada. É a rota que aciona a urgência de mercado mais recente.</p>
+          </div>
+        </div>
+        <div class="opcao-badges">
+          <div class="opcao-badge platform">Meta Ads</div>
+        </div>
+      </div>
+
+      <div class="opcao-stats">
+        <div class="opcao-stat"><div class="opcao-stat-label">Público</div><div class="opcao-stat-value">PME de serviço</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">CPL projetado</div><div class="opcao-stat-value orange">R$ 90–140</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">Ticket (benchmark)</div><div class="opcao-stat-value">R$ 3.000–6.000</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">Caixa na entrada</div><div class="opcao-stat-value green">Sim</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">Ciclo</div><div class="opcao-stat-value">10–21 dias</div></div>
+      </div>
+
+      <div class="opcao-body">
+        <h4>A tese, em uma frase</h4>
+        <p>A Reforma Tributária (CBS e IBS, da EC 132/2023) entrou em fase de transição em 2026 e mexe especialmente com <strong>prestadores de serviço</strong> — advogados, médicos, dentistas, arquitetos, agências, consultorias, clínicas. Como a maior despesa desses negócios é a folha de pagamento, e folha não gera crédito no novo modelo, muitos vão ter aumento real de carga e precisam reorganizar precificação, contratos e operação <strong>agora</strong>. A Maysa entra como a especialista que faz o diagnóstico e a adequação antes que a fiscalização aperte.</p>
+
+        <h4>Por que essa rota encaixa no seu perfil</h4>
+        <ul>
+          <li><strong>Dor datada:</strong> não é "talvez um dia" — é uma mudança com cronograma oficial rodando. Urgência real converte melhor que dor latente.</li>
+          <li><strong>Caixa na entrada:</strong> diagnóstico e adequação são serviços pontuais com honorário fixo — o cliente paga para começar, não só no êxito. Isso é o que sustenta o tráfego mês a mês.</li>
+          <li><strong>Público mirável:</strong> dá para segmentar no Meta por profissão e por interesse de gestão empresarial — exatamente os prestadores de serviço afetados.</li>
+          <li><strong>Sua credencial brilha:</strong> "quem melhor para te preparar para a Receita do que quem julgou no CARF?" é uma frase que se sustenta sozinha.</li>
+        </ul>
+
+        <h4>Ticket de entrada · com base no mercado</h4>
+        <p>Não chutamos esse número. O mercado de consultoria tributária para PME hoje pratica honorários de consultoria recorrente entre R$ 5.000 e R$ 20.000/mês para cliente corporativo de porte — mas isso é para empresa média/grande com contrato contínuo. Para um <strong>projeto pontual de diagnóstico e adequação de uma PME de serviço</strong>, o ticket realista de entrada captado por tráfego fica entre <strong>R$ 3.000 e R$ 6.000</strong>. É o valor que captura o cliente sem assustar no primeiro contato e ainda preserva margem sobre o custo de aquisição. Conforme sua autoridade digital cresce, esse projeto pontual vira porta de entrada para consultoria recorrente — que é onde o ticket sobe de verdade.</p>
+
+        <div class="destaque-vantagens">
+          <div class="vantagem-card"><div class="vantagem-card-label">Timing</div><p>Janela de urgência <strong>aberta agora</strong> pela transição da reforma</p></div>
+          <div class="vantagem-card"><div class="vantagem-card-label">Caixa</div><p>Honorário fixo na entrada — <strong>não depende de êxito futuro</strong></p></div>
+          <div class="vantagem-card"><div class="vantagem-card-label">Autoridade</div><p>Ex-CARF é argumento <strong>direto</strong> nessa conversa</p></div>
+          <div class="vantagem-card"><div class="vantagem-card-label">Upsell</div><p>Projeto pontual abre porta para <strong>consultoria recorrente</strong></p></div>
+        </div>
+      </div>
+
+      <div class="colab-box">
+        <div class="colab-label">A contrapartida desta rota</div>
+        <h5>Essa rota performa muito melhor com você falando em vídeo — e respeitamos a sua agenda.</h5>
+        <p>Empresário não preenche "fale com um advogado" sem antes sentir confiança. A forma mais rápida de gerar essa confiança é você explicando a reforma em 30–60 segundos, com a sua clareza e o seu jeito de simplificar o complexo (que você mesma listou como diferencial). É aí que a credencial vira gente de carne e osso.</p>
+        <p><strong>O combinado:</strong> a Pongui te manda uma curadoria de referências — vídeos de concorrentes do nicho tributário e de outros clientes nossos que estão performando bem — para você assistir e se inspirar no formato, ritmo e enquadramento. Você grava com o seu jeito de explicar (que já é o seu diferencial), com o celular, <strong>respeitando os seus dias</strong> — terça e quinta de manhã, dentro da janela que você indicou. A Pongui cuida da edição completa: cortes, legendas, capa e entrega final. Em uma única manhã de gravação dá para captar o conteúdo de várias semanas. Sem complicação técnica, sem produção elaborada.</p>
+      </div>
+
+    </div>
+
+    <!-- ROTA B -->
+    <div class="opcao-detalhe fade-in">
+      <div class="opcao-header">
+        <div class="opcao-letra-wrap">
+          <div class="opcao-letra">B</div>
+          <div class="opcao-title">
+            <h3>Defesa em processo administrativo tributário</h3>
+            <p>A rota onde a sua credencial é literalmente imbatível — você defende, perante o CARF, processos do tipo que você mesma julgou. Ticket alto, mas volume baixo e ciclo mais longo.</p>
+          </div>
+        </div>
+        <div class="opcao-badges">
+          <div class="opcao-badge platform">Meta Ads</div>
+        </div>
+      </div>
+
+      <div class="opcao-stats">
+        <div class="opcao-stat"><div class="opcao-stat-label">Público</div><div class="opcao-stat-value">Empresa autuada</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">CPL projetado</div><div class="opcao-stat-value orange">R$ 120–180</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">Ticket</div><div class="opcao-stat-value">Alto · variável</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">Caixa na entrada</div><div class="opcao-stat-value green">Sim</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">Ciclo</div><div class="opcao-stat-value">Mais longo</div></div>
+      </div>
+
+      <div class="opcao-body">
+        <h4>A tese, em uma frase</h4>
+        <p>Empresa que recebeu um auto de infração / multa da Receita e precisa se defender no processo administrativo. É o seu território-mãe — sua experiência de processo administrativo tributário e contribuições (PIS/COFINS, previdenciárias) é exatamente o que essa empresa precisa, e o fato de você ter sido conselheira do CARF é o argumento de venda mais forte que existe nesse mercado.</p>
+
+        <h4>Por que não é a rota de entrada (ainda)</h4>
+        <p>Apesar de ser onde a sua autoridade mais brilha, ela tem características que pesam contra começar por aqui com verba enxuta:</p>
+
+        <div class="contras-list">
+          <div class="contras-label">Os contras de começar por aqui</div>
+          <ul>
+            <li>Volume baixo: empresa autuada é um público pequeno e disperso — difícil de mirar no Meta sem queimar verba.</li>
+            <li>CPL mais alto entre as três rotas (R$ 120–180): cada lead custa caro, e com R$ 2.000 você teria pouquíssimos contatos por mês.</li>
+            <li>Ciclo de decisão mais longo: a empresa autuada pesquisa, compara, envolve o contador e o sócio antes de fechar — desestabiliza a previsibilidade nos primeiros meses.</li>
+            <li>É mais um caso de Google (busca de intenção) do que de Meta (descoberta): quem foi autuado vai pesquisar, não rolar o feed.</li>
+          </ul>
+        </div>
+
+        <h4>O papel certo dela</h4>
+        <p>Essa rota é excelente como <strong>segunda frente</strong>, ativada junto com o Google na Fase 2. Quando entrarmos no Google, "defesa CARF / auto de infração" será uma das campanhas de maior intenção — e aí a sua credencial captura o lead quente que já está procurando. Por enquanto, ela aparece de forma orgânica no seu conteúdo de autoridade, preparando o terreno.</p>
+      </div>
+    </div>
+
+    <!-- ROTA C -->
+    <div class="opcao-detalhe fade-in">
+      <div class="opcao-header">
+        <div class="opcao-letra-wrap">
+          <div class="opcao-letra">C</div>
+          <div class="opcao-title">
+            <h3>Recuperação / revisão tributária para PME</h3>
+            <p>A rota de maior volume e de dor financeira mais imediata ("tem dinheiro seu parado na Receita"). O ponto de atenção é o modelo de cobrança — e é uma conversa que precisamos ter na call.</p>
+          </div>
+        </div>
+        <div class="opcao-badges">
+          <div class="opcao-badge platform">Meta Ads</div>
+        </div>
+      </div>
+
+      <div class="opcao-stats">
+        <div class="opcao-stat"><div class="opcao-stat-label">Público</div><div class="opcao-stat-value">Dono de PME</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">CPL projetado</div><div class="opcao-stat-value orange">R$ 70–110</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">Volume</div><div class="opcao-stat-value green">Maior das três</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">Caixa na entrada</div><div class="opcao-stat-value" style="color:var(--red-warn)">Depende</div></div>
+        <div class="opcao-stat"><div class="opcao-stat-label">Ciclo</div><div class="opcao-stat-value">7–14 dias</div></div>
+      </div>
+
+      <div class="opcao-body">
+        <h4>A tese, em uma frase</h4>
+        <p>Empresas — especialmente varejo e serviço de pequeno e médio porte — frequentemente têm créditos tributários a recuperar (PIS/COFINS sobre base indevida, entre outras teses). O anúncio fala direto à dor financeira: "sua empresa pode ter crédito parado na Receita". É a rota com maior apelo de volume porque a mensagem é concreta e o benefício é dinheiro no caixa do empresário.</p>
+
+        <h4>O ponto de atenção · modelo de cobrança</h4>
+        <p>Aqui está o motivo de essa rota não ser a recomendação automática de entrada: o mercado de recuperação tributária trabalha majoritariamente em <strong>success fee</strong> — o cliente paga um percentual sobre o que for efetivamente recuperado, com pouco ou nada na assinatura. Para o cliente é ótimo. Para uma operação de tráfego que precisa se pagar mês a mês, é arriscado: você capta o lead, fecha o contrato, mas a receita só entra meses (ou anos) depois, quando o crédito é homologado. O tráfego, porém, cobra todo mês.</p>
+
+        <div class="contras-list">
+          <div class="contras-label">A decisão que tomamos na call</div>
+          <ul>
+            <li>Se você topar cobrar um <strong>honorário fixo de entrada</strong> (mesmo que menor, para cobrir o diagnóstico) + percentual no êxito, essa rota fica viável e até forte, pelo volume.</li>
+            <li>Se for 100% success fee, ela vira uma rota de Fase 2 — boa para quando já houver caixa para esperar a maturação dos créditos.</li>
+          </ul>
+        </div>
+        <p>Deixamos a modelagem em aberto de propósito: você me disse que vai descobrir o apetite de cobrança na conversa com ela. Na call, definimos o modelo e isso destrava (ou adia) essa rota.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 06 · A LÓGICA DE DESCOBERTA ========== -->
+<section class="alt">
+  <div class="container">
+    <div class="section-num fade-in">06 · A recomendação Pongui</div>
+    <h2 class="section-title fade-in">Em vez de apostar em uma rota, deixamos <em>o mercado responder</em>.</h2>
+    <p class="section-lead fade-in">As três rotas são tecnicamente viáveis e cada uma carrega vantagens reais. A pergunta honesta — "qual converte primeiro no seu caso específico?" — só tem uma forma confiável de ser respondida: testando as três no mercado, com você no comando, e deixando o comportamento dos leads decidir antes de a gente comprometer a verba inteira em uma direção.</p>
+
+    <div class="cred-box fade-in">
+      <div class="cred-label">Como funciona, em quatro passos</div>
+      <h4>Mesmo público, <em>três ofertas</em>. O algoritmo decide para onde a verba vai.</h4>
+      <p>O Meta permite rodar, numa única campanha, três conjuntos de anúncios diferentes apontando para o <strong style="color:var(--ink);font-weight:500">mesmo público-alvo</strong> — dono de PME, prestador de serviço de porte médio, com perfil decisor. Cada conjunto leva o criativo de uma rota: um fala da reforma, outro da defesa em autuações, outro da recuperação de créditos. O orçamento não é dividido em três partes iguais e fixas: o algoritmo do Meta entrega a verba dinamicamente para o conjunto que está performando melhor — exatamente como uma operação profissional precisa rodar.</p>
+      <p>Depois de 30 a 45 dias de dados acumulados, três coisas ficam claras: qual oferta gera mais leads, qual gera leads de melhor qualidade (que sua operação comercial consegue avançar no WhatsApp), e qual fecha de fato. Aí consolidamos a verba no produto vencedor e construímos uma <strong style="color:var(--ink);font-weight:500">landing page dedicada</strong> para ele — o que aumenta a conversão e abre espaço para entrar com o Google Ads na Fase 2.</p>
+      <div class="cred-chips">
+        <span class="cred-chip">Público único</span>
+        <span class="cred-chip">Três ofertas em paralelo</span>
+        <span class="cred-chip">Verba distribuída pelo algoritmo</span>
+        <span class="cred-chip">Decisão com base em dado real</span>
+      </div>
+    </div>
+
+    <div class="principios" style="margin-top:48px;">
+      <div class="principio-row fade-in">
+        <div class="principio-num">01</div>
+        <div class="principio-content">
+          <h4>Por que o público pode ser o mesmo.</h4>
+          <p>As três rotas convergem no mesmo perfil de empresário: dono de pequena ou média empresa de serviço, com faturamento o bastante para ter dores tributárias reais e poder de decisão sobre contratar consultoria. A reforma fala com ele porque ele paga mais imposto; a defesa fala com ele porque ele pode ter sido autuado; a recuperação fala com ele porque ele pode ter créditos parados. Mesma audiência, três portas de entrada.</p>
+        </div>
+      </div>
+      <div class="principio-row fade-in">
+        <div class="principio-num">02</div>
+        <div class="principio-content">
+          <h4>O critério não é só CPL.</h4>
+          <p>O conjunto vencedor não é necessariamente o que tem o lead mais barato. Lead barato pode ser lead ruim. O que olhamos junto com você toda semana é a combinação de <strong>CPL + qualidade da conversa + capacidade de pagamento + fechamento</strong>. Essa leitura conjunta — feita por você, que está respondendo no WhatsApp, e pela Pongui, que está vendo os números — é o que define o vencedor real.</p>
+        </div>
+      </div>
+      <div class="principio-row fade-in">
+        <div class="principio-num">03</div>
+        <div class="principio-content">
+          <h4>O que muda depois do vencedor.</h4>
+          <p>Identificado o produto que o mercado puxa primeiro, a verba consolida nele, a comunicação afina, e construímos a landing page dedicada (que sai de 2–3% de conversão típica para faixas bem maiores quando a página fala exatamente da dor do clique). As outras duas rotas não desaparecem: viram a segunda e a terceira frente, ativadas conforme o caixa permite — e, no caso da defesa em processo administrativo, é onde o Google da Fase 2 vai brilhar de verdade.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="projecao fade-in" style="margin-top:48px;">
+      <div class="projecao-title">Projeção consolidada · Conservadora · Verba R$ 2.000</div>
+      <div class="projecao-grid">
+        <div class="projecao-col">
+          <h6>Mês 1 · Calibragem e descoberta</h6>
+          <div class="projecao-row"><span>Verba bruta</span><span>R$ 2.000</span></div>
+          <div class="projecao-row"><span>Verba efetiva (pós-imposto Meta)</span><span>≈ R$ 1.760</span></div>
+          <div class="projecao-row"><span>CPL médio (3 ofertas testando)</span><span>R$ 130–140</span></div>
+          <div class="projecao-row"><span>Leads gerados</span><span>≈ 12 a 13</span></div>
+          <div class="projecao-row final calibragem"><span>Fechamentos</span><span>Mês de fundação · 0–1</span></div>
+        </div>
+        <div class="projecao-col">
+          <h6>Mês 2 · Vencedor emerge</h6>
+          <div class="projecao-row"><span>Verba efetiva</span><span>≈ R$ 1.760</span></div>
+          <div class="projecao-row"><span>CPL médio (oferta vencedora)</span><span>R$ 110–120</span></div>
+          <div class="projecao-row"><span>Leads gerados</span><span>≈ 15 a 16</span></div>
+          <div class="projecao-row"><span>Conversão estimada</span><span>15%</span></div>
+          <div class="projecao-row"><span>Fechamentos</span><span>2 a 3 contratos</span></div>
+          <div class="projecao-row final"><span>Faturamento estimado</span><span>R$ 6.000–15.000</span></div>
+        </div>
+      </div>
+      <div class="projecao-disclaimer">
+        Projeção construída sobre dados de mercado: CPL B2B Meta no nicho jurídico fica tipicamente entre R$ 80 e R$ 180; usamos a faixa superior porque o público tributário PME é mais restrito. A verba efetiva já desconta o imposto de ~12% que a Meta passou a cobrar dos anunciantes em 2026. A conversão de 15% reflete a média do setor jurídico no Brasil — abaixo dela, ajustamos abordagem; acima, escalamos verba. Um único contrato de R$ 5.000 no Mês 2 já cobre verba + honorário do mês. Resultado real depende da operação comercial: quão rápido você responde os leads e como conduz a primeira conversa.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 07 · RESUMO EXECUTIVO ========== -->
+<section>
+  <div class="container">
+    <div class="section-num fade-in">07 · As três lado a lado</div>
+    <h2 class="section-title fade-in">Resumo executivo para <em>a call de alinhamento</em>.</h2>
+    <p class="section-lead fade-in">As características de cada rota numa tela só. Os campos aqui são todos factuais — CPL e ticket vêm de benchmark de mercado, os demais são qualitativos com base no encaixe entre o produto e o seu perfil.</p>
+
+    <div class="tabela-wrap fade-in">
+      <table class="tabela-comparativa">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="col-A">Rota A · Reforma</th>
+            <th class="col-B">Rota B · Defesa CARF</th>
+            <th class="col-C">Rota C · Recuperação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="dim">Plataforma</td><td>Meta Ads</td><td>Meta · Google Fase 2</td><td>Meta Ads</td></tr>
+          <tr><td class="dim">Público no Meta</td><td>PME prestadora de serviço</td><td>Empresa potencialmente autuada</td><td>Dono de PME</td></tr>
+          <tr><td class="dim">Natureza da dor</td><td>Adequação à reforma</td><td>Defesa em processo</td><td>Recuperação de crédito</td></tr>
+          <tr><td class="dim">CPL projetado</td><td>R$ 90–140</td><td>R$ 120–180</td><td>R$ 70–110</td></tr>
+          <tr><td class="dim">Ticket de entrada</td><td>R$ 3.000–6.000</td><td>Variável por causa</td><td>A definir na call</td></tr>
+          <tr><td class="dim">Caixa na entrada</td><td style="color:var(--green);font-weight:500;">Sim</td><td style="color:var(--green);font-weight:500;">Sim</td><td style="color:var(--red-warn);">Depende do modelo</td></tr>
+          <tr><td class="dim">Onde a credencial ex-CARF brilha</td><td>Forte</td><td style="color:var(--orange);font-weight:500;">Imbatível</td><td>Média</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="section-lead fade-in" style="margin-top:40px;margin-bottom:0;">
+      A recomendação Pongui não é escolher uma rota agora. É <strong style="color:var(--orange);font-weight:500">rodar as três em paralelo no Meta, com o mesmo público</strong>, e deixar o comportamento dos leads decidir qual produto o mercado puxa primeiro. Depois de 30–45 dias, consolidamos a verba no vencedor e construímos a landing page dedicada para ele.
+    </p>
+  </div>
+</section>
+
+<!-- ========== 08 · CURADORIA DE CRIATIVOS ========== -->
+<section class="alt">
+  <div class="container">
+    <div class="section-num fade-in">08 · Curadoria de criativos</div>
+    <h2 class="section-title fade-in">Quantos criativos por mês — e <em>de que tipo</em>.</h2>
+    <p class="section-lead fade-in">Como vamos rodar três ofertas em paralelo, cada uma precisa de um volume mínimo de criativos próprios para o algoritmo aprender com qual o público responde melhor. Considerando sua restrição de gravação (terça e quinta de manhã, em lote), este é o volume realista para a fase de teste.</p>
+
+    <div class="criativos-grid">
+      <div class="criativo-card fade-in">
+        <div class="ct-num">FORMATO 01 · FASE DE TESTE</div>
+        <h4>Vídeo de autoridade</h4>
+        <p>Você falando direto para a câmera, em 30–60 segundos, com um recorte por oferta: um sobre a reforma, um sobre defesa em autuações, um sobre revisão de créditos. É o formato que melhor carrega a sua credencial e é o motor da fase de descoberta. Gravados em lote nas manhãs de ter/qui.</p>
+        <div class="ct-qty">6 a 9 vídeos por mês · 2 a 3 por oferta</div>
+      </div>
+      <div class="criativo-card fade-in">
+        <div class="ct-num">FORMATO 02 · QUANDO O PODCAST INICIAR</div>
+        <h4>Cortes de podcast</h4>
+        <p>A partir do momento em que o podcast estrear, cada episódio rende 2 a 3 cortes curtos que entram como criativo. É conteúdo que você já vai gravar de qualquer forma — o esforço extra é mínimo e o ganho de autoridade é grande, porque mostra você em diálogo real, não em monólogo de câmera.</p>
+        <div class="ct-qty">2 a 3 cortes por mês · a partir do mês de estreia</div>
+      </div>
+    </div>
+
+    <div class="cadencia-box fade-in">
+      <h4>A lógica do número</h4>
+      <p>Na fase de descoberta — com as três ofertas no ar — o ideal é cada oferta ter pelo menos 2 a 3 variações de vídeo para o algoritmo testar ângulos. Isso dá <strong>6 a 9 vídeos por mês</strong>, todos seus, falando para a câmera. Não sobem todos de uma vez: começamos com 4–5 no Mês 1 e vamos repondo conforme alguns saturam (criativo de tráfego "fadiga" em 3–5 semanas em média), mantendo o CPL sob controle.</p>
+      <p>Sobre a sua agenda: como gravamos em lote, em <strong>uma única manhã de terça ou quinta dá para captar de 4 a 8 vídeos</strong> — o suficiente para alimentar a operação por duas a três semanas. Na prática, isso significa <strong>uma a duas sessões de gravação por mês</strong>, dentro da janela que você indicou. Antes de cada sessão, a Pongui te envia uma curadoria de referências (vídeos de concorrentes e de outros clientes nossos que estão performando) para você assistir e se inspirar no formato; você grava do seu jeito, com o celular; nós cuidamos de cortes, legenda, capa e entrega final.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 09 · JORNADA 90 DIAS ========== -->
+<section>
+  <div class="container">
+    <div class="section-num fade-in">09 · A jornada de 90 dias</div>
+    <h2 class="section-title fade-in">O que cada mês traz, do <em>teste à consolidação</em>.</h2>
+    <p class="section-lead fade-in">A operação tem um arco previsível, e saber o que esperar de cada janela ajuda a ler o resultado pela métrica certa em cada momento — sem confundir o mês de descoberta com o mês de consolidação.</p>
+
+    <div class="jornada-grid">
+      <div class="jornada-step fade-in">
+        <div class="jornada-step-label">Mês 1</div>
+        <h4>Calibragem e descoberta</h4>
+        <p>Landing page geral no ar, pixel ativo, três ofertas (Reforma, Defesa, Recuperação) rodando para o mesmo público no Meta. Você gravando o primeiro lote de vídeos. Mapeamos as objeções que chegam pelo WhatsApp e começamos a consultoria comercial. O foco do mês é aprender qual oferta o mercado responde melhor — fechamentos são bônus.</p>
+      </div>
+      <div class="jornada-step fade-in">
+        <div class="jornada-step-label">Mês 2</div>
+        <h4>O vencedor emerge</h4>
+        <p>Com 30–45 dias de dados, identificamos juntos qual oferta puxa lead de melhor qualidade. As ofertas perdedoras saem ou ficam em verba mínima; a vencedora consolida a verba. Os primeiros 2 a 3 contratos aparecem — e a operação começa a se pagar. Agendamos a produção da landing page dedicada.</p>
+      </div>
+      <div class="jornada-step fade-in">
+        <div class="jornada-step-label">Mês 3+</div>
+        <h4>Consolidação e escala</h4>
+        <p>Landing page dedicada da oferta vencedora no ar, com conversão melhorando. Avaliamos juntos: ampliar verba no Meta para acelerar; ativar o Google Ads como segunda frente (especialmente forte para a Rota de Defesa CARF); ou reativar uma das ofertas que ficou em standby agora que há caixa para sustentar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA FINAL ========== -->
+<div class="cta-final">
+  <div class="container">
+    <h2 class="fade-in">Três rotas. <em>Uma estratégia.</em></h2>
+    <p class="cta-final-lead fade-in">Este documento é o ponto de partida para a call em que vamos alinhar a operação. A recomendação Pongui não é apostar em uma rota antes de saber: é rodar as três em paralelo, com o mesmo público, e deixar o mercado responder qual produto puxa primeiro. Esse desenho protege você de novamente investir verba com base em palpite — porque é a leitura honesta de dado real que define o caminho.</p>
+
+    <p class="cta-final-lead last fade-in">Nossa expectativa para a call é simples: alinhar o ângulo de cada uma das três ofertas, definir o modelo de cobrança que destrava a Rota C, confirmar o calendário de gravação e iniciar a operação na semana seguinte. A partir daí é trabalho conjunto — e a sua autoridade fazendo o que ela faz de melhor: gerar confiança em escala.</p>
+
+    <div class="signature fade-in">
+      Daniel Padilha · <span>CEO · Pongui Marketing Jurídico</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Helper: força todos os .fade-in a ficarem visíveis (fallback de segurança).
+  function showAllFadeIn() {
+    document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+  }
+
+  try {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    } else {
+      showAllFadeIn();
+    }
+  } catch (err) {
+    showAllFadeIn();
+  }
+
+  // Safety net: se o observer não disparar em 1.5s, força tudo visível.
+  setTimeout(showAllFadeIn, 1500);
+</script>
+
+</body>
+</html>
